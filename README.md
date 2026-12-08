@@ -1,0 +1,2 @@
+# Multi---School---Management-System-By-Jay.Kakarla-
+Multi-school SaaS ERP for admissions, attendance, exams, fees, payroll and school websites. A central admin console connects role-based school and family portals, three Android apps and a Windows biometric agent. Built with React, TypeScript, Python and MariaDB, it offers live bus tracking, encrypted licensing, reports, exports and access controls.
