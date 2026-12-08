@@ -1,3 +1,4 @@
+import { ThemeSwitch, useAppearance } from '../../context/AppearanceContext';
 import { useAuth } from '../../context/AuthContext';
 import { workspaceBase } from '../../lib/workspaceEntrance';
 import { chartPoint } from '../../components/ui/ChartTooltip';
@@ -358,6 +359,7 @@ export function DynamicWebsiteRenderer() {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
 
+  const {dark} = useAppearance();
   const [website, setWebsite] = useState<HydratedWebsite | null>(null);
   const [directory, setDirectory] = useState<SiteDirectoryItem[]>([]);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -458,8 +460,9 @@ export function DynamicWebsiteRenderer() {
   // Theme-specific styling presets while obeying CMS palette overrides
   const isLittleMinds = tpl === 'little-minds';
   const isDiscovery = tpl === 'discovery-house';
-  const pageCanvas = website.background_color || (isLittleMinds ? '#FFF8E6' : isDiscovery ? '#FCFCFE' : '#FFFFFF');
+  const pageCanvas = dark ? 'var(--erp-canvas)' : website.background_color || (isLittleMinds ? '#FFF8E6' : isDiscovery ? '#FCFCFE' : '#FFFFFF');
 
+  const brandInk = (color: string) => dark ? `color-mix(in srgb, ${color} 30%, white)` : `color-mix(in srgb, ${color} 72%, #14251f)`;
   const renderSection = (sec: WebSection) => {
     const type = sec.section_type;
 
@@ -495,13 +498,13 @@ export function DynamicWebsiteRenderer() {
                 <h1 className="text-5xl font-black tracking-tight leading-[1.05] sm:text-6xl">
                   {words.length === 3 ? (
                     <>
-                      <span style={{ color: website.primary_color }}>{words[0]} </span>
-                      <span style={{ color: website.secondary_color }}>{words[1]}</span>
+                      <span style={{ color: brandInk(website.primary_color) }}>{words[0]} </span>
+                      <span style={{ color: brandInk(website.secondary_color) }}>{words[1]}</span>
                       <br />
-                      <span style={{ color: website.accent_color }}>{words[2]}</span>
+                      <span style={{ color: brandInk(website.accent_color) }}>{words[2]}</span>
                     </>
                   ) : (
-                    <span style={{ color: website.primary_color }}>{sec.title}</span>
+                    <span style={{ color: brandInk(website.primary_color) }}>{sec.title}</span>
                   )}
                 </h1>
                 {sec.subtitle && <p className="max-w-md text-lg text-slate-600 leading-relaxed">{sec.subtitle}</p>}
@@ -527,7 +530,7 @@ export function DynamicWebsiteRenderer() {
                 <div className="space-y-2.5 pt-2">
                   {bullets.map((b, i) => (
                     <div key={i} className="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
-                      <CheckCircle2 className="h-5 w-5 shrink-0" style={{ color: website.accent_color }} />
+                      <CheckCircle2 className="h-5 w-5 shrink-0" style={{ color: brandInk(website.accent_color) }} />
                       <span>{b}</span>
                     </div>
                   ))}
@@ -620,7 +623,7 @@ export function DynamicWebsiteRenderer() {
       const storyCopy = String(sec.content?.storyCopy || '');
       return (
         <section key={sec.id} className="mx-auto school-site-width px-4 pt-10 pb-14 sm:px-6 text-center">
-          <h1 className="mx-auto max-w-2xl text-4xl font-black tracking-tight sm:text-6xl leading-[1.06]" style={{ color: website.secondary_color }}>
+          <h1 className="mx-auto max-w-2xl text-4xl font-black tracking-tight sm:text-6xl leading-[1.06]" style={{ color: brandInk(website.secondary_color) }}>
             {sec.title}
           </h1>
           {sec.subtitle && (
@@ -656,7 +659,7 @@ export function DynamicWebsiteRenderer() {
                       <span className="grid h-7 w-7 place-items-center rounded-full text-white" style={{ backgroundColor: c.accent_color || website.primary_color }}>
                         <RenderIcon name={c.icon_name} className="h-3.5 w-3.5" />
                       </span>
-                      <span className="text-xl font-black" style={{ color: website.secondary_color }}>{c.stat_value || c.title}</span>
+                      <span className="text-xl font-black" style={{ color: brandInk(website.secondary_color) }}>{c.stat_value || c.title}</span>
                     </div>
                     <div className="mt-1.5 text-[11px] font-medium text-slate-500">{c.subtitle || c.stat_label}</div>
                   </div>
@@ -727,7 +730,7 @@ export function DynamicWebsiteRenderer() {
       return (
         <section key={sec.id} className="mx-auto school-site-width px-4 py-12 sm:px-6">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-black" style={{ color: website.secondary_color }}>{sec.title}</h2>
+            <h2 className="text-3xl font-black" style={{ color: brandInk(website.secondary_color) }}>{sec.title}</h2>
             {sec.subtitle && <p className="mt-1 text-sm text-slate-600">{sec.subtitle}</p>}
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -744,7 +747,7 @@ export function DynamicWebsiteRenderer() {
                 <h3 className="mt-3 text-sm font-black text-slate-900">{c.title}</h3>
                 {c.subtitle && <div className="text-xs text-slate-500">{c.subtitle}</div>}
                 {c.link_label && (
-                  <SmartLink href={c.link_href || `/sites/${website.slug}/blog`} className="mt-2 inline-block text-xs font-bold" style={{ color: website.primary_color }}>
+                  <SmartLink href={c.link_href || `/sites/${website.slug}/blog`} className="mt-2 inline-block text-xs font-bold" style={{ color: brandInk(website.primary_color) }}>
                     {c.link_label} →
                   </SmartLink>
                 )}
@@ -762,7 +765,7 @@ export function DynamicWebsiteRenderer() {
         <section key={sec.id} className="mx-auto school-site-width px-4 py-10 sm:px-6">
           <div className="grid items-center gap-8 md:grid-cols-2">
             <div className="space-y-4">
-              <h2 className="text-3xl font-black leading-tight" style={{ color: website.secondary_color }}>{sec.title}</h2>
+              <h2 className="text-3xl font-black leading-tight" style={{ color: brandInk(website.secondary_color) }}>{sec.title}</h2>
               {sec.subtitle && <p className="text-sm text-slate-600">{sec.subtitle}</p>}
               <div className="space-y-3 pt-2">
                 {sec.cards.map((c) => (
@@ -818,7 +821,7 @@ export function DynamicWebsiteRenderer() {
         <section key={sec.id} className="mx-auto school-site-width px-4 py-12 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
             <div>
-              <h2 className="text-3xl font-black" style={{ color: website.secondary_color }}>{sec.title}</h2>
+              <h2 className="text-3xl font-black" style={{ color: brandInk(website.secondary_color) }}>{sec.title}</h2>
               {sec.subtitle && <p className="text-sm text-slate-600">{sec.subtitle}</p>}
             </div>
             {sec.cta_label && (
@@ -1019,14 +1022,14 @@ export function DynamicWebsiteRenderer() {
                 <h3 className="text-lg font-black text-slate-900">{c.title}</h3>
                 {c.subtitle && <div className="text-xs font-bold text-slate-500 mt-0.5">{c.subtitle}</div>}
                 {c.stat_value && (
-                  <div {...chartPoint(c.stat_label || c.title,[c.stat_value,c.subtitle].filter(Boolean).join(' · '))} className="mt-2 text-2xl font-black" style={{ color: website.primary_color }}>
+                  <div {...chartPoint(c.stat_label || c.title,[c.stat_value,c.subtitle].filter(Boolean).join(' · '))} className="mt-2 text-2xl font-black" style={{ color: brandInk(website.primary_color) }}>
                     {c.stat_value}
                   </div>
                 )}
                 {c.description && <p className="mt-2 text-xs text-slate-600 leading-relaxed">{c.description}</p>}
               </div>
               {c.link_label && (
-                <SmartLink href={c.link_href || `/sites/${website.slug}/admissions`} className="mt-4 inline-flex items-center gap-1 text-xs font-black" style={{ color: website.primary_color }}>
+                <SmartLink href={c.link_href || `/sites/${website.slug}/admissions`} className="mt-4 inline-flex items-center gap-1 text-xs font-black" style={{ color: brandInk(website.primary_color) }}>
                   {c.link_label}
                 </SmartLink>
               )}
@@ -1038,7 +1041,7 @@ export function DynamicWebsiteRenderer() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip" style={{ backgroundColor: pageCanvas }}>
+    <div className="cms-school min-h-screen flex flex-col overflow-x-clip" style={{ backgroundColor: pageCanvas }}>
       {/* Sleek Visitor Customer / Website Bar (allows switching between 3+ websites cleanly) */}
       <div className="bg-slate-950 text-white text-[11px] py-1.5 px-4 sm:px-6 no-print">
         <div className="mx-auto school-site-width flex flex-wrap items-center justify-between gap-2">
@@ -1060,6 +1063,7 @@ export function DynamicWebsiteRenderer() {
                 </option>
               ))}
             </SearchableSelect>
+        <ThemeSwitch/>
             <Link to="/websites" className="text-slate-300 hover:text-white underline">All Websites</Link>
             <Link to={`/sites/${website.slug}/downloads`} className="text-emerald-300 hover:text-white underline">App downloads</Link>
           </div>
@@ -1081,7 +1085,7 @@ export function DynamicWebsiteRenderer() {
               </div>
             )}
             <div>
-              <div className="text-lg font-black tracking-tight" style={{ color: isLittleMinds ? '#FFFFFF' : website.secondary_color }}>
+              <div className="text-lg font-black tracking-tight" style={{ color: isLittleMinds ? '#FFFFFF' : brandInk(website.secondary_color) }}>
                 {website.header.logoText}
               </div>
               {website.header.logoSubtext && (

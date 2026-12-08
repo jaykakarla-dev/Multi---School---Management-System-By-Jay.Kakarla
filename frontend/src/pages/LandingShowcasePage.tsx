@@ -89,7 +89,7 @@ export function LandingShowcasePage() {
       <PlatformHeader />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF8] via-white to-[#F4F9FA] py-14 sm:py-20">
+      <section className="atlas-public-hero relative overflow-hidden bg-gradient-to-b from-[#FFFDF8] via-white to-[#F4F9FA] py-14 sm:py-20">
         <div className="mx-auto school-site-width px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
           <motion.div
             initial={reduceMotion ? undefined : { opacity: 0, y: 18 }}

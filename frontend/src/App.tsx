@@ -2,7 +2,7 @@ import { DeveloperCredit } from './components/DeveloperCredit';
 import { workspaceBase } from './lib/workspaceEntrance';
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { readAccents, workspacePalette } from './lib/appearance';
+import { AppearanceProvider } from './context/AppearanceContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SmoothScrollManager } from './components/SmoothScrollManager';
 const ErpLayout = React.lazy(() => import('./layouts/ErpLayout').then(m => ({ default: m.ErpLayout })));
@@ -62,9 +62,7 @@ import { DownloadDirectory } from './components/AppDownloads';
 const SettingsPage = React.lazy(() => import('./pages/admin/SettingsPage').then(m => ({ default: m.SettingsPage })));
 
 function EntryTheme({ children }: { children: React.ReactNode }) {
-  const dark = localStorage.getItem('ms_erp_theme') === 'dark';
-  const accent = readAccents()[dark ? 'dark' : 'light'];
-  return <div className="erp-entry" data-theme={dark ? 'dark' : 'light'} style={workspacePalette(accent, dark)}>{children}</div>;
+  return <div className="erp-entry">{children}</div>;
 }
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -98,7 +96,7 @@ function PublicCredit() {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <AppearanceProvider><BrowserRouter>
       <SmoothScrollManager />
       <AuthProvider>
         <React.Suspense fallback={<p role="status" className="p-6 text-sm text-slate-600">Loading page…</p>}>
@@ -181,7 +179,7 @@ export function App() {
         </React.Suspense>
         <PublicCredit/>
       </AuthProvider>
-    </BrowserRouter>
+    </BrowserRouter></AppearanceProvider>
   );
 }
 

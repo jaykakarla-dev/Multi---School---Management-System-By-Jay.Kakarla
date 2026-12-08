@@ -1,3 +1,4 @@
+import { ThemeSwitch } from '../context/AppearanceContext';
 import {workspaceEntrance} from '../lib/workspaceEntrance';
 import { CampusBrand } from '../components/CampusBrand';
 import { BreadcrumbTrail } from '../components/ui/BreadcrumbTrail';
@@ -82,6 +83,7 @@ export function LoginPage({school, showBreadcrumb = true}:{school?:SchoolLogin; 
   return (
     <div className={'atlas-login'+(school?' school-login':'')}>
       <div className="login-top"><Link to={school?.home || '/'} className="setup-brand"><CampusBrand/><span>Campus Atlas<small>{school?.name || 'Multi-School ERP'}</small></span></Link>
+        <ThemeSwitch/>
         <Link to="/install" className="setup-return"><KeyRound size={16}/> Installation</Link></div>
       <div className="login-grid"><aside className="login-photo">
         <div><h2>{school?.name || 'Your school workspace'}</h2>

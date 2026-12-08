@@ -47,7 +47,7 @@ export function SchoolHomePage() {
   return (
     <div>
       {/* Bright Sunlit Hero Section matching Kiden */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFFDF7] via-[#FEF9E7] to-[#E6F7F9] py-12 sm:py-20 px-4 sm:px-6">
+      <section className="atlas-public-hero relative overflow-hidden bg-gradient-to-br from-[#FFFDF7] via-[#FEF9E7] to-[#E6F7F9] py-12 sm:py-20 px-4 sm:px-6">
         <div className="mx-auto school-site-width grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}

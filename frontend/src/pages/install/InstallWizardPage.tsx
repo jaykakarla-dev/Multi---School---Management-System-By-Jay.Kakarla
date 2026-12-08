@@ -1,3 +1,4 @@
+import { ThemeSwitch } from '../../context/AppearanceContext';
 import { WorkspaceLink as Link, useWorkspaceNavigate as useNavigate } from '../../lib/workspaceNavigation';
 import './install.css';
 import { CampusBrand } from '../../components/CampusBrand';
@@ -250,7 +251,7 @@ export function InstallWizardPage() {
     <div className="erp-setup">
       <header className="setup-header">
         <div><Link to="/" className="setup-brand"><CampusBrand/><span>Campus Atlas<small>Multi-School ERP</small></span></Link>
-        <Link className="setup-return" to={embedded ? '/app/dashboard' : '/login'}>{embedded ? 'Back to workspace' : 'Sign in'} <ArrowRight size={16}/></Link></div>
+        {!embedded && <ThemeSwitch/>}<Link className="setup-return" to={embedded ? '/app/dashboard' : '/login'}>{embedded ? 'Back to workspace' : 'Sign in'} <ArrowRight size={16}/></Link></div>
       </header>
       <main className="setup-main">
         {!embedded && <BreadcrumbTrail items={[{label:'Home',to:'/'},{label:'Installation',to:'/install'},{label:STEPS[currentIdx].title}]}/>}

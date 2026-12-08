@@ -2,6 +2,7 @@ import { WorkspaceLink as Link } from '../../lib/workspaceNavigation';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { useOutletContext } from 'react-router-dom';
 import { ChevronRight, Monitor, Moon, Sun } from 'lucide-react';
+import { useAppearance } from '../../context/AppearanceContext';
 import { useAuth } from '../../context/AuthContext';
 import { SUPPORTED_LANGUAGES } from '../../i18n/translations';
 import { defaultAccents, type AccentColors } from '../../lib/appearance';
@@ -17,6 +18,7 @@ export interface SettingsControls {
 
 export function SettingsPage() {
   const { autoHeader,setAutoHeader, dark, setDark, accents, setAccents, openProfile } = useOutletContext<SettingsControls>();
+  const {followsDevice,followDevice} = useAppearance();
   const { user, language, setLanguage, can } = useAuth();
   const links = [
     ['Workspaces', 'workspaces', 'workspaces'], ['Roles and permissions', 'roles', 'roles'],
@@ -31,9 +33,9 @@ export function SettingsPage() {
       <section className={panel}>
         <h2 className="text-base font-bold">Campus Atlas appearance</h2><label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={autoHeader} onChange={e=>setAutoHeader(e.target.checked)}/>Hide the header when scrolling down</label>
         <p className="mt-1 text-sm text-slate-600">Appearance preferences are saved in this browser.</p>
-        <div className="mt-4 flex gap-2">
-          {([{ name: 'Light', value: false, icon: Sun }, { name: 'Dark', value: true, icon: Moon }]).map(({ name, value, icon: Icon }) =>
-            <button key={name} aria-pressed={dark === value} onClick={() => setDark(value)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 text-sm font-bold aria-pressed:border-teal-600 aria-pressed:bg-teal-50 aria-pressed:text-teal-800"><Icon className="size-4" />{name}</button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {([{ name: 'Use device setting', value: null, icon: Monitor }, { name: 'Light', value: false, icon: Sun }, { name: 'Dark', value: true, icon: Moon }]).map(({ name, value, icon: Icon }) =>
+            <button key={name} aria-pressed={value===null ? followsDevice : !followsDevice && dark===value} onClick={() => value===null ? followDevice() : setDark(value)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 text-sm font-bold aria-pressed:border-teal-600 aria-pressed:bg-teal-50 aria-pressed:text-teal-800"><Icon className="size-4" />{name}</button>
           )}
         </div>
         <div className="my-4 grid gap-3 sm:grid-cols-2">

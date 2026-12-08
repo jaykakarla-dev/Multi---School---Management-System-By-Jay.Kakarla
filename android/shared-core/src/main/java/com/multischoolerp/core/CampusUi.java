@@ -24,14 +24,14 @@ public final class CampusUi {
     public CampusUi(Activity activity) {
         this.activity = activity;
         dark = (activity.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        ink = color("#19231F", "#F8F5F3");
-        muted = color("#50625A", "#CEBFBD");
-        paper = color("#FFFFFF", "#252322");
-        border = color("#DCE5DF", "#504443");
-        accent = color("#146849", "#F4AAA3");
-        tint = color("#E8F3EC", "#453131");
-        canvas = color("#F7F9F6", "#191817");
-        hero = color("#164C38", "#582C31");
+        ink = color("#15241F", "#F2F4F4");
+        muted = color("#50645B", "#B9C7CD");
+        paper = color("#FFFFFF", "#20262C");
+        border = color("#D7E2DC", "#3E4851");
+        accent = color("#087359", "#FFB1B7");
+        tint = color("#DDF3E9", "#482F38");
+        canvas = color("#F4F7F6", "#171C21");
+        hero = color("#D7F2E6", "#422F39");
         scroll = new ScrollView(activity);
         scroll.setFillViewport(true);
         scroll.setBackgroundColor(canvas);
@@ -89,23 +89,35 @@ public final class CampusUi {
         LinearLayout row = row();
         ImageView brand = new ImageView(activity);
         brand.setImageResource(R.drawable.campus_atlas);
+        surface(brand,color("#E1F2E9","#D4E8DE"),0,12); inset(brand,5,5);
         brand.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         row.addView(brand,new LinearLayout.LayoutParams(dp(36),dp(36)));
         TextView heading = text(title,21,ink,true);
         heading.setPadding(dp(10),0,0,0);
         grow(row,heading);
+        ImageButton appearance = new ImageButton(activity);
+        appearance.setImageResource(R.drawable.atlas_appearance); appearance.setColorFilter(ink);
+        appearance.setContentDescription("Appearance"); inset(appearance,12,12);
+        tap(appearance,paper,border,14,()->CampusApplication.chooseTheme(activity));
+        row.addView(appearance,new LinearLayout.LayoutParams(dp(48),dp(48)));
         body.addView(row); gap(body,16);
     }
     public LinearLayout panel() {
         LinearLayout box = column();
         inset(box,16,16); surface(box,paper,border,18);
+        box.setElevation(dp(1));
         return box;
     }
     public LinearLayout spotlight(String label,TextView title,TextView detail) {
         LinearLayout band = row();
-        surface(band,hero,0,20); inset(band,18,18);
+        GradientDrawable light = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{hero,color("#EAF7EF","#332E39"),color("#D0E8ED","#28363C")});
+        light.setCornerRadius(dp(22)); light.setStroke(dp(1),color("#BEDDCE","#58404C"));
+        band.setBackground(light); inset(band,18,19);
+        title.setTextColor(ink); title.setLetterSpacing(-.025f);
+        detail.setTextColor(muted);
         LinearLayout wording = column();
-        TextView eyebrow = text(label,12,0xFFE2EBDC,true);
+        TextView eyebrow = text(label,12,accent,true);
         eyebrow.setLetterSpacing(0.05f);
         wording.addView(eyebrow); gap(wording,8); wording.addView(title);
         gap(wording,6); wording.addView(detail); grow(band,wording);
@@ -125,7 +137,7 @@ public final class CampusUi {
     }
     public void item(LinearLayout list,String name,String detail,int mark,Runnable open) {
         LinearLayout r = row();
-        inset(r,12,11); tap(r,paper,border,14,open);
+        inset(r,13,12); tap(r,paper,border,15,open);
         r.addView(tileIcon(mark));
         LinearLayout words = column(); words.setPadding(dp(12),0,dp(7),0);
         words.addView(text(name,16,ink,true));
@@ -179,7 +191,7 @@ public final class CampusUi {
         frame.setFitsSystemWindows(true); frame.setBackgroundColor(canvas);
         frame.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout bar = row();
-        surface(bar,paper,border,20); bar.setElevation(dp(3)); inset(bar,5,4);
+        surface(bar,paper,border,22); bar.setElevation(dp(5)); inset(bar,5,4);
         LinearLayout.LayoutParams dock = new LinearLayout.LayoutParams(-1,-2);
         dock.setMargins(dp(12),dp(4),dp(12),dp(8)); frame.addView(bar,dock);
         Button home = nav(bar,"Home",R.drawable.atlas_home);

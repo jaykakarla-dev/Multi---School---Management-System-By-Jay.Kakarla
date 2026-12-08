@@ -1,3 +1,4 @@
+import { ThemeSwitch } from '../context/AppearanceContext';
 import { useAuth } from '../context/AuthContext';
 import { workspaceEntrance, workspaceName } from '../lib/workspaceEntrance';
 import { CampusBrand } from './CampusBrand';
@@ -66,10 +67,10 @@ export function PlatformHeader() {
 
   return (
     <header ref={header} className="sticky top-0 z-40 border-b border-slate-200 bg-white">
-      <div className="mx-auto flex min-h-16 school-site-width items-center gap-2 px-3 sm:gap-6 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-16 school-site-width items-center gap-1.5 px-2 sm:gap-4 sm:px-6 lg:px-8">
         <Link to="/" onClick={() => setOpen(null)} className="me-auto flex items-center gap-2 whitespace-nowrap">
           <CampusBrand size={38}/>
-          <span className="text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">Multi-School ERP</span>
+          <span className="text-xs font-extrabold tracking-tight text-slate-900 sm:text-base">Multi-School ERP</span>
         </Link>
         <nav aria-label="Platform navigation" className="hidden items-center gap-1 md:flex">
           {groups.map(group => (
@@ -85,11 +86,12 @@ export function PlatformHeader() {
             </div>
           ))}
         </nav>
+        <ThemeSwitch/>
         <Link to={user ? workspaceEntrance(user) : "/login"} className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[#0D6E7D] px-3.5 text-xs font-bold text-white hover:bg-teal-800 sm:px-5 sm:text-sm">
           {user ? workspaceName(user) : 'Sign in'}<ArrowRight aria-hidden="true" className="hidden size-4 sm:block" />
         </Link>
         <button type="button" aria-label={open === 'mobile' ? 'Close navigation' : 'Open navigation'} aria-expanded={open === 'mobile'} aria-controls="platform-mobile"
-          onClick={event => toggle('mobile', event.currentTarget)} className="grid size-11 shrink-0 place-items-center rounded-xl border border-slate-200 md:hidden">
+          onClick={event => toggle('mobile', event.currentTarget)} className="grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 md:hidden">
           {open === 'mobile' ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>

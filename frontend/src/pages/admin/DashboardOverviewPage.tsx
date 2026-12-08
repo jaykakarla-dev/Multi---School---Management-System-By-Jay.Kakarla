@@ -180,7 +180,7 @@ export function DashboardOverviewPage() {
 
   return (
     <div className="overview-layout">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="atlas-overview-heading flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="overview-title">Overview</h1>
           <p className="mt-0.5 text-xs font-medium text-slate-500">
@@ -302,7 +302,7 @@ export function DashboardOverviewPage() {
             </div>
 
             <MetricDonut name="Attendance by status" center={mixPct+'%'} caption="present" context={(attendanceTab==='students'?'Students':'Staff')+' · '+(periodRange==='Day'?'Today':'Last 7 days')} items={[
-              {label:'Present',value:presentCount,color:'var(--erp-accent)'},{label:'Absent',value:absentCount,color:'#e26376'},
+              {label:'Present',value:presentCount,color:'var(--chart-present,#08785b)'},{label:'Absent',value:absentCount,color:'#e26376'},
               {label:'Late',value:lateCount,color:'#bc8109'},...(otherCount?[{label:'Excused / half day',value:otherCount,color:'#7690a0'}]:[])]}/>
           </div>
         </div>

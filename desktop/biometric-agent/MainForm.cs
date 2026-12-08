@@ -27,22 +27,32 @@ public class MainForm : Form
         _deviceKeyBox.Text = SyncEngine.ResolveEnvDeviceKey();
         _devices = SyncEngine.LoadDevices();
 
-        Color green = Color.FromArgb(22, 76, 56);
-        BackColor = Color.FromArgb(246, 249, 246);
+        bool dark = Application.SystemColorMode == SystemColorMode.Dark;
+        Color green = dark ? Color.FromArgb(255,177,183) : Color.FromArgb(8,112,85);
+        Color hero = dark ? Color.FromArgb(65,45,55) : Color.FromArgb(19,77,61);
+        Color surface = dark ? Color.FromArgb(32,38,44) : Color.White;
+        Color ink = dark ? Color.FromArgb(242,244,244) : Color.FromArgb(21,36,31);
+        Color muted = dark ? Color.FromArgb(185,199,205) : Color.FromArgb(80,100,91);
+        Color line = dark ? Color.FromArgb(62,72,81) : Color.FromArgb(215,226,220);
+        BackColor = dark ? Color.FromArgb(23,28,33) : Color.FromArgb(244,247,246);
+        ForeColor = ink; _statusLabel.ForeColor = green;
+        foreach (Control control in new Control[]{ _serverUrlBox, _deviceKeyBox, _devicesList, _logsList }) {
+            control.BackColor = surface; control.ForeColor = ink;
+        }
         var page = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6, Padding = new Padding(16), AutoScroll = true };
         page.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         for (int row = 0; row < 6; row++)
             page.RowStyles.Add(row == 3 || row == 4 ? new RowStyle(SizeType.Percent, row == 3 ? 53 : 47) : new RowStyle(SizeType.AutoSize));
 
         var banner = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown,
-            AutoSize = true, WrapContents = false, Padding = new Padding(16, 10, 16, 12), BackColor = green };
+            AutoSize = true, WrapContents = false, Padding = new Padding(16, 10, 16, 12), BackColor = hero };
         banner.Controls.Add(new Label { Text = "Campus Atlas", AutoSize = true, ForeColor = Color.Honeydew });
         banner.Controls.Add(new Label { Text = "Attendance station", AutoSize = true, ForeColor = Color.White,
             Font = new Font("Segoe UI", 19, FontStyle.Bold) });
         page.Controls.Add(banner, 0, 0);
 
         var connection = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 2,
-            Padding = new Padding(12, 8, 12, 10), BackColor = Color.White };
+            Padding = new Padding(12, 8, 12, 10), BackColor = surface };
         connection.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 52));
         connection.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 48));
         connection.Controls.Add(new Label { Text = "School server", AutoSize = true }, 0, 0);
@@ -60,8 +70,8 @@ public class MainForm : Form
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = true, Padding = new Padding(0,4,0,4) };
         Button ActionButton(string title, bool primary = false) {
             var button = new Button { Text = title, AutoSize = true, Padding = new Padding(10,4,10,4),
-                FlatStyle = FlatStyle.Flat, BackColor = primary ? green : Color.White, ForeColor = primary ? Color.White : green };
-            button.FlatAppearance.BorderColor = primary ? green : Color.FromArgb(206,220,212);
+                FlatStyle = FlatStyle.Flat, BackColor = primary ? green : surface, ForeColor = primary ? (dark ? Color.FromArgb(56,24,31) : Color.White) : green };
+            button.FlatAppearance.BorderColor = primary ? green : line;
             actions.Controls.Add(button); return button;
         }
         ActionButton("Import punches…", true).Click += async (_, _) => await RunOperationAsync(true);
@@ -70,7 +80,7 @@ public class MainForm : Form
         page.Controls.Add(actions, 0, 2);
 
         Panel Section(string title, Control content) {
-            var panel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12,8,12,8), BackColor = Color.White, MinimumSize = new Size(0,80) };
+            var panel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12,8,12,8), BackColor = surface, MinimumSize = new Size(0,80) };
             var label = new Label { Text = title, Dock = DockStyle.Top, Height = 27, ForeColor = green, Font = new Font(Font, FontStyle.Bold) };
             content.AccessibleName = title;
             panel.Controls.Add(content); panel.Controls.Add(label); return panel;
@@ -85,7 +95,7 @@ public class MainForm : Form
         footer.Controls.Add(_statusLabel, 0, 0);
         var credit = typeof(MainForm).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyCopyrightAttribute), false)
             .OfType<System.Reflection.AssemblyCopyrightAttribute>().Single().Copyright;
-        footer.Controls.Add(new Label { Text = credit, AutoSize = true, ForeColor = Color.FromArgb(63,81,72) }, 1, 0);
+        footer.Controls.Add(new Label { Text = credit, AutoSize = true, ForeColor = muted }, 1, 0);
         page.Controls.Add(footer, 0, 5); Controls.Add(page);
 
         RefreshDeviceList();

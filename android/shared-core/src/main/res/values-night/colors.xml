@@ -1,4 +1,5 @@
 <resources>
-    <color name="campus_accent">#EF8882</color>
-    <color name="campus_status_bar">#592727</color>
+    <color name="campus_accent">#FFB1B7</color>
+    <color name="campus_status_bar">#171C21</color>
+    <bool name="atlas_light_system_icons">false</bool>
 </resources>

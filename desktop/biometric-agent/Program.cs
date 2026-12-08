@@ -232,6 +232,7 @@ internal static class Program
         }
 
         ApplicationConfiguration.Initialize();
+        Application.SetColorMode(SystemColorMode.System);
         Application.Run(new MainForm());
         return 0;
     }

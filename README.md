@@ -2,7 +2,9 @@
 
 Campus Atlas is a multi-school ERP by jaykakarla at Falconova.com. It connects a SaaS admin panel, role-based school panels and public school websites with native Android apps for families, staff and drivers. Schools can manage admissions, fees, exams, attendance, live bus GPS and reports through a shared API, MariaDB and a Windows biometric agent.
 
-![School administrator overview with attendance, fee collections and quick actions](docs/screenshots/overview.webp)
+| School overview · Light | School overview · Dark |
+| --- | --- |
+| [![Overview in daylight with attendance and fee collections](docs/screenshots/overview.webp)](docs/screenshots/overview.webp) | [![Overview in dark mode with charcoal surfaces and coral navigation accents](docs/screenshots/overview-dark.webp)](docs/screenshots/overview-dark.webp) |
 
 [Explore the panels](#panels-and-websites) · [See the apps](#android-apps-and-windows-agent) · [Run locally](#run-locally-on-windows) · [Build the downloads](#build-and-distribute-the-apps)
 
@@ -21,7 +23,7 @@ Campus Atlas is a multi-school ERP by jaykakarla at Falconova.com. It connects a
 
 ![SaaS administrator console with school portfolio, subscription invoices and renewals](docs/screenshots/saas.webp)
 
-**School operations.** From the panel, staff can open a student, review attendance or invoices, and use the actions available for that record. The student roster supports import. Reports and supported record pages offer export or PDF actions. A workspace switch opens the relevant module. Settings includes appearance, language and profile controls.
+**School operations.** From the panel, staff can open a student, review attendance or invoices, and use the actions available for that record. The student roster supports import. Reports and supported record pages offer export or PDF actions. A workspace switch opens the relevant module. Settings includes appearance, language and profile controls. Choose **Use device setting**, **Light** or **Dark** under **Campus Atlas appearance**. The theme follows you between the signed-in panel, public sites, login and installer in the same browser. Light and dark accents can be set independently.
 
 **Website publishing.** In **Websites & CMS**, an authorized administrator manages site pages, publication, the search title, description and custom domain. The directory links visitors to the published school. The demo campus below illustrates a faculty directory, class pages and admissions experience.
 
@@ -37,6 +39,8 @@ These captures show the installed Java apps signed in to an isolated demonstrati
 | :---: | :---: | :---: |
 | [![Family app showing the school dashboard](docs/screenshots/family.png)](docs/screenshots/family.png) | [![Staff app showing the school workspace](docs/screenshots/staff.png)](docs/screenshots/staff.png) | [![Driver app showing the assigned route and location sharing](docs/screenshots/driver.png)](docs/screenshots/driver.png) |
 | Look up a child's school services, leave requests and bus information. | Open the staff workspace and its permitted attendance, academic and administrative tools. | View the assigned route and start or stop foreground location sharing. |
+
+Use **Appearance** at the top of any native screen to select **Light**, **Dark** or **Use device setting**. Each app remembers the choice after closing. [View the driver app in dark mode](docs/screenshots/driver-dark.png).
 
 **Windows biometric agent.** The Attendance station groups the school connection, terminal registry and sync activity in one window. A school operator selects a registered terminal and submits timestamped punch records. The agent can retry queued records after a connection is restored. The device key belongs to the school. A platform administrator can issue or revoke it under **SaaS Admin → Installation keys → Windows biometric agent key** (`/app/licenses#windows-device-key`). Paste the issued value into **Device Key** on the EXE. The web installer at `/install` uses a separate customer key and developer key.
 

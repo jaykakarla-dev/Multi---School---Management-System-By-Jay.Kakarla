@@ -1,6 +1,6 @@
 .erp-setup {
   --setup-ink:var(--erp-ink,#14241c);
-  --setup-paper:var(--erp-canvas,#fff);
+  --setup-paper:var(--atlas-paper,#fff);
   --setup-accent:var(--erp-accent,#116849);
   --setup-secondary:color-mix(in srgb,var(--setup-ink) 72%,var(--setup-paper));
   --setup-wash:color-mix(in srgb,var(--setup-accent) 5%,var(--setup-paper));

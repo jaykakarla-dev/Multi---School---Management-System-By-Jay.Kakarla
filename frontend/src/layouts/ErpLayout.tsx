@@ -51,7 +51,7 @@ import { apiRequest } from '../lib/api';
 
 import { Download } from 'lucide-react';
 import { PrintSchoolContext, WorkspaceLayerContext } from '../components/ui/WorkspaceLayer';
-import { readAccents, workspacePalette } from '../lib/appearance';
+import { useAppearance } from '../context/AppearanceContext';
 
 interface NavItem {
   to: string;
@@ -129,7 +129,7 @@ export function ErpLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [railCollapsed, setCollapsed] = useState(() => localStorage.getItem('ms_erp_rail') === 'collapsed');
   const collapsed = railCollapsed && !mobileOpen;
-  const [accents, setAccents] = useState(readAccents);
+  const {dark:darkTheme,setDark:setDarkTheme,accents,setAccents}=useAppearance();
   const [layerHost, setLayerHost] = useState<HTMLDivElement | null>(null);
   const scrollPane = useRef<HTMLElement>(null);
   const toolbarRef=useRef<HTMLElement>(null);
@@ -156,7 +156,6 @@ export function ErpLayout() {
     pane.addEventListener('scroll',scroll,{passive:true});
     return ()=>{pane.removeEventListener('scroll',scroll);observer.disconnect();resize.disconnect();};
   },[autoHeader,layerHost,user?.userId]);
-  useEffect(() => { localStorage.setItem('ms_erp_accents', JSON.stringify(accents)); }, [accents]);
   useEffect(() => { localStorage.setItem('ms_erp_rail', railCollapsed ? 'collapsed' : 'expanded'); }, [railCollapsed]);
   const [workspaceQuery,setWorkspaceQuery]=useState('');
   const [wsOpen, setWsOpen] = useState(false);
@@ -192,7 +191,6 @@ export function ErpLayout() {
     return () => desktop.removeEventListener('change', closeDrawer);
   }, []);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [darkTheme, setDarkTheme] = useState(() => localStorage.getItem('ms_erp_theme') === 'dark');
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [notifOpen, setNotifOpen] = useState(false);
@@ -257,16 +255,6 @@ export function ErpLayout() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem('ms_erp_theme', darkTheme ? 'dark' : 'light');
-    document.documentElement.classList.toggle('erp-dark', darkTheme);
-  }, [darkTheme]);
-
-  useEffect(() => {
-    return () => {
-      document.documentElement.classList.remove('erp-dark');
-    };
-  }, []);
 
   useEffect(() => {
     setHeaderHidden(false);
@@ -580,7 +568,7 @@ export function ErpLayout() {
 
   return (
     <PageModule.Provider value={activeNavItem?.moduleKey ?? null}><PrintSchoolContext.Provider value={user.activeWorkspace?.schoolName ?? null}><WorkspaceLayerContext.Provider value={layerHost}>
-    <div data-theme={darkTheme ? 'dark' : 'light'} style={workspacePalette(accents[darkTheme ? 'dark' : 'light'], darkTheme)} className={`erp-shell flex h-dvh overflow-hidden transition-colors ${darkTheme ? 'bg-black text-zinc-100' : 'bg-white text-slate-900'}`}>
+    <div data-theme={darkTheme ? 'dark' : 'light'} className={`erp-shell flex h-dvh overflow-hidden transition-colors ${darkTheme ? 'bg-black text-zinc-100' : 'bg-white text-slate-900'}`}>
       {/* Desktop Collapsible Sidebar (smooth Framer Motion width transition) */}
       <motion.aside
         initial={false}
@@ -675,7 +663,7 @@ export function ErpLayout() {
             {/* Light / Dark Toggle */}
             <button
               type="button"
-              onClick={() => setDarkTheme((d) => !d)}
+              onClick={() => setDarkTheme(!darkTheme)}
               aria-label="Toggle theme"
               title={darkTheme ? 'Switch to light theme' : 'Switch to dark shell'}
               className={`rounded-xl border p-2 transition ${

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-export const defaultAccents = { light: '#116849', dark: '#bd3745' };
+export const defaultAccents = { light: '#08785b', dark: '#b94353' };
 export type AccentColors = typeof defaultAccents;
 
 export function readAccents(): AccentColors {
@@ -30,7 +30,7 @@ function buttonColor(color: string) {
 export function workspacePalette(color: string, dark: boolean): CSSProperties {
   const base = buttonColor(color);
   const mix = (weight: number, other: string) => `color-mix(in srgb, ${base} ${weight}%, ${other})`;
-  const surface = dark ? '#141414' : '#ffffff';
+  const surface = dark ? '#20262c' : '#ffffff';
   const colors: Record<number, string> = {
     50: mix(dark ? 17 : 6, surface), 100: mix(dark ? 26 : 12, surface),
     200: mix(dark ? 47 : 24, surface), 300: mix(45, '#fff'), 400: mix(70, '#fff'),
@@ -39,7 +39,10 @@ export function workspacePalette(color: string, dark: boolean): CSSProperties {
     950: dark ? mix(10, '#fff') : mix(36, '#000'),
   };
   const vars: Record<string, string> = { '--erp-accent': base, '--erp-accent-hover': mix(84, '#000'),
-    '--erp-ink': dark ? '#f7f7f7' : '#141414', '--erp-canvas': dark ? '#090909' : '#ffffff' };
+    '--erp-ink': dark ? '#f2f4f4' : '#15241f', '--erp-canvas': dark ? '#171c21' : '#f4f7f6',
+    '--atlas-paper': dark ? '#20262c' : '#ffffff', '--atlas-raised': dark ? '#2a3239' : '#edf3f0',
+    '--atlas-line': dark ? '#3e4851' : '#d7e2dc', '--atlas-muted': dark ? '#b9c7cd' : '#50645b',
+    '--atlas-link': dark ? mix(36, '#ffffff') : mix(87, '#081c15') };
   for (const family of ['teal', 'emerald', 'green', 'indigo', 'purple', 'violet']) {
     for (const [step, value] of Object.entries(colors)) vars[`--color-${family}-${step}`] = value;
   }

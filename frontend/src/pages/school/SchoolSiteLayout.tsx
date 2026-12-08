@@ -1,3 +1,4 @@
+import { ThemeSwitch } from '../../context/AppearanceContext';
 import { LoginPage } from '../LoginPage';
 import { BreadcrumbTrail,pageLabel } from '../../components/ui/BreadcrumbTrail';
 import { PrintSchoolContext, WorkspaceLayerContext } from '../../components/ui/WorkspaceLayer';
@@ -137,6 +138,7 @@ export function SchoolSiteLayout() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <ThemeSwitch/>
             <Link
               to="/demo-school/admissions"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-xs hover:bg-amber-300 transition"
