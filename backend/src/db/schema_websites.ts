@@ -1,0 +1,126 @@
+import { pool } from './pool.js';
+
+const WEBSITE_DDL: string[] = [
+  `CREATE TABLE IF NOT EXISTS websites (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    school_id INT NULL,
+    slug VARCHAR(120) NOT NULL UNIQUE,
+    name VARCHAR(180) NOT NULL,
+    template_key ENUM('edukids','discovery-house','little-minds','kiden') NOT NULL DEFAULT 'edukids',
+    tagline VARCHAR(255) NULL,
+    primary_color VARCHAR(24) NOT NULL DEFAULT '#116849',
+    secondary_color VARCHAR(24) NOT NULL DEFAULT '#142F25',
+    accent_color VARCHAR(24) NOT NULL DEFAULT '#FF7143',
+    background_color VARCHAR(24) NOT NULL DEFAULT '#FFFFFF',
+    is_published TINYINT(1) NOT NULL DEFAULT 1,
+    is_primary_for_school TINYINT(1) NOT NULL DEFAULT 0,
+    custom_domain VARCHAR(180) NULL,
+    seo_title VARCHAR(200) NULL,
+    seo_description VARCHAR(500) NULL,
+    header_json LONGTEXT NOT NULL,
+    footer_json LONGTEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_web_school FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE SET NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+  `CREATE TABLE IF NOT EXISTS website_pages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    website_id INT NOT NULL,
+    slug VARCHAR(120) NOT NULL,
+    title VARCHAR(180) NOT NULL,
+    nav_label VARCHAR(80) NOT NULL,
+    show_in_header TINYINT(1) NOT NULL DEFAULT 1,
+    show_in_footer TINYINT(1) NOT NULL DEFAULT 1,
+    hero_title VARCHAR(220) NULL,
+    hero_subtitle TEXT NULL,
+    hero_badge VARCHAR(120) NULL,
+    seo_title VARCHAR(200) NULL,
+    seo_description VARCHAR(500) NULL,
+    status ENUM('published','draft') NOT NULL DEFAULT 'published',
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_website_page_slug (website_id, slug),
+    CONSTRAINT fk_wp_website FOREIGN KEY (website_id) REFERENCES websites(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+  `CREATE TABLE IF NOT EXISTS website_sections (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    website_id INT NOT NULL,
+    page_id INT NOT NULL,
+    section_key VARCHAR(80) NOT NULL,
+    section_type VARCHAR(64) NOT NULL,
+    title VARCHAR(220) NOT NULL,
+    subtitle TEXT NULL,
+    badge_text VARCHAR(120) NULL,
+    cta_label VARCHAR(120) NULL,
+    cta_href VARCHAR(255) NULL,
+    secondary_cta_label VARCHAR(120) NULL,
+    secondary_cta_href VARCHAR(255) NULL,
+    layout_variant VARCHAR(64) NOT NULL DEFAULT 'default',
+    background_style VARCHAR(64) NOT NULL DEFAULT 'default',
+    content_json LONGTEXT NOT NULL,
+    is_visible TINYINT(1) NOT NULL DEFAULT 1,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_ws_website FOREIGN KEY (website_id) REFERENCES websites(id) ON DELETE CASCADE,
+    CONSTRAINT fk_ws_page FOREIGN KEY (page_id) REFERENCES website_pages(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+  `CREATE TABLE IF NOT EXISTS website_cards (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    website_id INT NOT NULL,
+    page_id INT NOT NULL,
+    section_id INT NOT NULL,
+    card_key VARCHAR(80) NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    subtitle VARCHAR(200) NULL,
+    description TEXT NULL,
+    badge_text VARCHAR(100) NULL,
+    stat_value VARCHAR(80) NULL,
+    stat_label VARCHAR(140) NULL,
+    image_url VARCHAR(255) NULL,
+    icon_name VARCHAR(64) NOT NULL DEFAULT 'Sparkles',
+    accent_color VARCHAR(32) NOT NULL DEFAULT '#116849',
+    link_label VARCHAR(120) NULL,
+    link_href VARCHAR(255) NULL,
+    meta_json LONGTEXT NOT NULL,
+    is_visible TINYINT(1) NOT NULL DEFAULT 1,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_wc_website FOREIGN KEY (website_id) REFERENCES websites(id) ON DELETE CASCADE,
+    CONSTRAINT fk_wc_page FOREIGN KEY (page_id) REFERENCES website_pages(id) ON DELETE CASCADE,
+    CONSTRAINT fk_wc_section FOREIGN KEY (section_id) REFERENCES website_sections(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+  `CREATE TABLE IF NOT EXISTS website_customer_permissions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    school_id INT NOT NULL,
+    website_id INT NULL,
+    can_view TINYINT(1) NOT NULL DEFAULT 1,
+    can_edit_header TINYINT(1) NOT NULL DEFAULT 0,
+    can_edit_footer TINYINT(1) NOT NULL DEFAULT 0,
+    can_edit_pages TINYINT(1) NOT NULL DEFAULT 0,
+    can_edit_sections TINYINT(1) NOT NULL DEFAULT 0,
+    can_edit_cards TINYINT(1) NOT NULL DEFAULT 0,
+    can_manage_theme TINYINT(1) NOT NULL DEFAULT 0,
+    can_delete TINYINT(1) NOT NULL DEFAULT 0,
+    notes VARCHAR(255) NULL,
+    granted_by_user_id INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_wcp_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_wcp_school FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE,
+    CONSTRAINT fk_wcp_website FOREIGN KEY (website_id) REFERENCES websites(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+];
+
+export async function ensureWebsitesSchema(): Promise<void> {
+  for (const ddl of WEBSITE_DDL) {
+    await pool.query(ddl);
+  }
+}

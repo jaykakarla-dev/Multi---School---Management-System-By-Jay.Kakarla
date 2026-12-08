@@ -1,0 +1,168 @@
+export interface LanguageDef {
+  code: string;
+  name: string;
+  nativeName: string;
+  rtl: boolean;
+}
+
+export const SUPPORTED_LANGUAGES: LanguageDef[] = [
+  { code: 'en', name: 'English', nativeName: 'English', rtl: false },
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', rtl: false },
+  { code: 'ar', name: 'Arabic', nativeName: 'العربية', rtl: true },
+  { code: 'ur', name: 'Urdu', nativeName: 'اردو', rtl: true },
+  { code: 'he', name: 'Hebrew', nativeName: 'עברית', rtl: true },
+  { code: 'fa', name: 'Persian', nativeName: 'فارسی', rtl: true },
+  { code: 'es', name: 'Spanish', nativeName: 'Español', rtl: false },
+  { code: 'fr', name: 'French', nativeName: 'Français', rtl: false },
+  { code: 'de', name: 'German', nativeName: 'Deutsch', rtl: false },
+  { code: 'pt', name: 'Portuguese', nativeName: 'Português', rtl: false },
+  { code: 'it', name: 'Italian', nativeName: 'Italiano', rtl: false },
+  { code: 'nl', name: 'Dutch', nativeName: 'Nederlands', rtl: false },
+  { code: 'ru', name: 'Russian', nativeName: 'Русский', rtl: false },
+  { code: 'zh', name: 'Chinese', nativeName: '中文', rtl: false },
+  { code: 'ja', name: 'Japanese', nativeName: '日本語', rtl: false },
+  { code: 'ko', name: 'Korean', nativeName: '한국어', rtl: false },
+  { code: 'tr', name: 'Turkish', nativeName: 'Türkçe', rtl: false },
+  { code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia', rtl: false },
+  { code: 'ms', name: 'Malay', nativeName: 'Bahasa Melayu', rtl: false },
+  { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்', rtl: false },
+  { code: 'mr', name: 'Marathi', nativeName: 'मराठी', rtl: false },
+];
+
+type Dictionary = Record<string, string>;
+
+const BASE_EN: Dictionary = {
+  workspaces: 'Workspaces',
+  profiles: 'Profile & Session',
+  dashboard: 'Overview Dashboard',
+  schools: 'Schools & SaaS',
+  roles: 'Roles & Permissions',
+  users: 'Users & Access',
+  smtp: 'Email SMTP',
+  security: 'Security & Backups',
+  devices: 'Devices Registry',
+  create: 'Create',
+  view: 'View',
+  edit: 'Edit',
+  manage: 'Manage',
+  delete: 'Delete',
+  import: 'Import',
+  export: 'Export',
+  download: 'Download',
+  print: 'Print',
+  signOut: 'Sign Out',
+  demoSchool: 'Demo School Site',
+  productShowcase: 'ERP Showcase',
+};
+
+const OVERRIDES: Record<string, Partial<Dictionary>> = {
+  hi: {
+    workspaces: 'कार्यक्षेत्र (Workspaces)',
+    profiles: 'प्रोफ़ाइल और सत्र',
+    dashboard: 'अवलोकन डैशबोर्ड',
+    schools: 'स्कूल और SaaS',
+    roles: 'भूमिकाएं और अनुमतियां',
+    users: 'उपयोगकर्ता और एक्सेस',
+    smtp: 'ईमेल SMTP',
+    security: 'सुरक्षा और बैकअप',
+    devices: 'बायोमेट्रिक और GPS डिवाइस',
+    create: 'बनाएं',
+    view: 'देखें',
+    edit: 'संपादित करें',
+    manage: 'प्रबंधित करें',
+    delete: 'हटाएं',
+    import: 'आयात',
+    export: 'निर्यात',
+    download: 'डाउनलोड',
+    print: 'प्रिंट',
+    signOut: 'लॉग आउट',
+  },
+  ar: {
+    workspaces: 'مساحات العمل',
+    profiles: 'الملف الشخصي',
+    dashboard: 'لوحة التحكم',
+    schools: 'المدارس والاشتراكات',
+    roles: 'الأدوار والصلاحيات',
+    users: 'المستخدمون والوصول',
+    smtp: 'إعدادات البريد SMTP',
+    security: 'الأمان والنسخ الاحتياطي',
+    devices: 'سجل الأجهزة',
+    create: 'إنشاء',
+    view: 'عرض',
+    edit: 'تعديل',
+    manage: 'إدارة',
+    delete: 'حذف',
+    import: 'استيراد',
+    export: 'تصدير',
+    download: 'تنزيل',
+    print: 'طباعة',
+    signOut: 'تسجيل الخروج',
+  },
+  ur: {
+    workspaces: 'ورک اسپیسز',
+    profiles: 'پروفائل اور سیشن',
+    dashboard: 'ڈیش بورڈ',
+    schools: 'اسکول اور SaaS',
+    roles: 'کردار اور اجازتیں',
+    users: 'صارفین اور رسائی',
+    smtp: 'ای میل SMTP',
+    security: 'سیکیورٹی اور بیک اپ',
+    devices: 'ڈیوائس رجسٹری',
+    create: 'نیا بنائیں',
+    view: 'تفصیل دیکھیں',
+    edit: 'ترمیم',
+    manage: 'انتظام',
+    delete: 'حذف کریں',
+    import: 'درآمد',
+    export: 'برآمد',
+    download: 'ڈاؤن لوڈ',
+    print: 'پرنٹ',
+    signOut: 'سائن آؤٹ',
+  },
+  es: {
+    workspaces: 'Espacios de trabajo',
+    profiles: 'Perfil y sesión',
+    dashboard: 'Panel general',
+    schools: 'Escuelas y SaaS',
+    roles: 'Roles y permisos',
+    users: 'Usuarios y acceso',
+    create: 'Crear',
+    view: 'Ver',
+    edit: 'Editar',
+    manage: 'Gestionar',
+    delete: 'Eliminar',
+    import: 'Importar',
+    export: 'Exportar',
+    download: 'Descargar',
+    print: 'Imprimir',
+    signOut: 'Cerrar sesión',
+  },
+  fr: {
+    workspaces: 'Espaces de travail',
+    profiles: 'Profil et session',
+    dashboard: 'Tableau de bord',
+    schools: 'Écoles & SaaS',
+    roles: 'Rôles & Permissions',
+    users: 'Utilisateurs & Accès',
+    create: 'Créer',
+    view: 'Voir',
+    edit: 'Modifier',
+    manage: 'Gérer',
+    delete: 'Supprimer',
+    import: 'Importer',
+    export: 'Exporter',
+    download: 'Télécharger',
+    print: 'Imprimer',
+    signOut: 'Déconnexion',
+  },
+};
+
+export function translate(langCode: string, key: keyof typeof BASE_EN | string): string {
+  const langMap = OVERRIDES[langCode];
+  if (langMap && langMap[key]) return langMap[key]!;
+  return BASE_EN[key] ?? key;
+}
+
+export function isRtlLanguage(langCode: string): boolean {
+  return SUPPORTED_LANGUAGES.find((l) => l.code === langCode)?.rtl ?? false;
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MultiSchoolBiometricAgent</AssemblyName>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <Version>3.7.0</Version>
+    <Company>Falconova.com</Company>
+    <Authors>jaykakarla</Authors>
+    <Copyright>Developed by jaykakarla · Falconova.com</Copyright>
+    <Product>Multi-School Biometric Agent (ZKTeco ADMS)</Product>
+  </PropertyGroup>
+</Project>

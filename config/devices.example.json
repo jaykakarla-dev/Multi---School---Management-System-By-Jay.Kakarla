@@ -1,0 +1,58 @@
+{
+  "biometricDevices": [
+    {
+      "deviceCode": "ZK-GATE-MAIN-01",
+      "serialNumber": "DEMO-TERMINAL-1",
+      "name": "Main Gate ZKTeco ProFace X",
+      "vendor": "ZKTeco",
+      "protocol": "ADMS",
+      "ipAddress": "192.0.2.10",
+      "port": 4370,
+      "schoolCode": "HORIZON",
+      "location": "North Campus Main Gate",
+      "autoSyncSeconds": 30,
+      "offlineBufferEnabled": true,
+      "enabled": true
+    },
+    {
+      "deviceCode": "ZK-STAFF-BLK-02",
+      "serialNumber": "DEMO-TERMINAL-2",
+      "name": "Staff Lounge ZKTeco SpeedFace V5L",
+      "vendor": "ZKTeco",
+      "protocol": "ADMS",
+      "ipAddress": "192.0.2.11",
+      "port": 4370,
+      "schoolCode": "HORIZON",
+      "location": "Admin Block Ground Floor",
+      "autoSyncSeconds": 30,
+      "offlineBufferEnabled": true,
+      "enabled": true
+    }
+  ],
+  "gpsDevices": [
+    {
+      "deviceCode": "GPS-BUS-01",
+      "imei": "DEMO-GPS-1",
+      "name": "Horizon Express Bus 01 Tracker",
+      "vendor": "Teltonika",
+      "protocol": "GT06/HTTP",
+      "vehicleNumber": "MH-12-SC-1001",
+      "schoolCode": "HORIZON",
+      "routeCode": "RT-NORTH-01",
+      "pingIntervalSeconds": 5,
+      "enabled": true
+    },
+    {
+      "deviceCode": "GPS-BUS-02",
+      "imei": "DEMO-GPS-2",
+      "name": "Horizon Express Bus 02 Tracker",
+      "vendor": "Concox",
+      "protocol": "GT06/HTTP",
+      "vehicleNumber": "MH-12-SC-1002",
+      "schoolCode": "HORIZON",
+      "routeCode": "RT-SOUTH-02",
+      "pingIntervalSeconds": 5,
+      "enabled": true
+    }
+  ]
+}

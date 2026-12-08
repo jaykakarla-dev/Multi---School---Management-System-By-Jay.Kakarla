@@ -1,0 +1,10 @@
+<resources>
+    <color name="campus_accent">#116849</color>
+    <color name="campus_status_bar">#0D5038</color>
+    <style name="Theme.CampusAtlas" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/campus_accent</item>
+        <item name="colorSecondary">@color/campus_accent</item>
+        <item name="android:statusBarColor">@color/campus_status_bar</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

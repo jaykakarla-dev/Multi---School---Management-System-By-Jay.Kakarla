@@ -1,0 +1,10 @@
+# Review ownership of platform credit and its renderers.
+/.github/CODEOWNERS @jaykakarla-dev
+/config/attribution.json @jaykakarla-dev
+/frontend/src/components/DeveloperCredit.tsx @jaykakarla-dev
+/frontend/src/App.tsx @jaykakarla-dev
+/frontend/src/layouts/ErpLayout.tsx @jaykakarla-dev
+/android/shared-core/ @jaykakarla-dev
+/desktop/biometric-agent/BiometricAgent.csproj @jaykakarla-dev
+/desktop/biometric-agent/MainForm.cs @jaykakarla-dev
+/README.md @jaykakarla-dev
