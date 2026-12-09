@@ -1,0 +1,17 @@
+# The deployable web app is the Vite + React frontend in ./frontend.
+# The Fastify API (./backend), Python service, Android and Windows clients
+# are not part of this Netlify build.
+[build]
+  base = "frontend"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Client-side routing (React Router BrowserRouter): serve index.html for
+# deep links such as /login or /panel/dashboard.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
